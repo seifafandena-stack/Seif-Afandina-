@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seif Afandina | Luxury Admin Dashboard</title>
+    <!-- Tailwind CSS for high-end UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for interactive analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: #080808; 
+            color: #e5e7eb;
+            margin: 0;
+        }
+        .glass-card { 
+            background: rgba(17, 17, 17, 0.7); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover { border-color: rgba(220, 38, 38, 0.3); }
+        
+        /* العلامة المائية الاحترافية */
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            font-size: 10px;
+            font-weight: 900;
+            color: rgba(220, 38, 38, 0.2);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            z-index: 9999;
+            pointer-events: none;
+            border: 1px solid rgba(220, 38, 38, 0.1);
+            padding: 5px 15px;
+            border-radius: 50px;
+        }
+
+        .status-dot { height: 8px; width: 8px; border-radius: 50%; display: inline-block; }
+        .bg-gold { background: linear-gradient(135deg, #c5a572 0%, #927b53 100%); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Watermark -->
+    <div class="watermark">Designed by Seif Afandina</div>
+
+    <!-- Sidebar (Desktop) -->
+    <aside class="fixed top-0 right-0 h-screen w-64 bg-[#0a0a0a] border-l border-white/5 hidden lg:block z-50">
+        <div class="p-8">
+            <h1 class="text-xl font-black text-white italic tracking-tighter">SEIF<span class="text-red-600">AFANDINA</span></h1>
+            <p class="text-[9px] text-gray-500 uppercase tracking-widest mt-1">Creative Developer</p>
+        </div>
+        <nav class="mt-10 px-4 space-y-2 text-xs font-bold uppercase tracking-widest text-gray-400">
+            <a href="#" class="flex items-center gap-3 p-4 bg-red-600/10 text-red-600 rounded-xl">لوحة التحكم</a>
+            <a href="#" class="flex items-center gap-3 p-4 hover:text-white transition">إدارة المبيعات</a>
+            <a href="#" class="flex items-center gap-3 p-4 hover:text-white transition">قائمة المنتجات</a>
+            <a href="#" class="flex items-center gap-3 p-4 hover:text-white transition">الموظفين</a>
+            <a href="#" class="flex items-center gap-3 p-4 hover:text-white transition">التقارير</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="lg:mr-64 p-6 lg:p-10">
+        
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <h2 class="text-2xl font-black text-white">إحصائيات النظام اليومية</h2>
+                <p class="text-xs text-gray-500 mt-1 uppercase tracking-widest">تحديث مباشر للحسابات</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-left">
+                    <p class="text-[10px] text-gray-500 font-bold">مرحباً، سيف</p>
+                    <p class="text-xs text-white font-black">مدير النظام</p>
+                </div>
+                <div class="h-10 w-10 bg-red-600 rounded-full flex items-center justify-center font-black text-white">S</div>
+            </div>
+        </header>
+
+        <!-- Top Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="glass-card p-6 rounded-3xl">
+                <p class="text-gray-500 text-[10px] font-bold uppercase mb-2">إجمالي المبيعات</p>
+                <h3 class="text-2xl font-black text-white">42,500 <span class="text-[10px] text-gray-600">LE</span></h3>
+                <p class="text-green-500 text-[9px] mt-2">+12% منذ الأمس</p>
+            </div>
+            <div class="glass-card p-6 rounded-3xl">
+                <p class="text-gray-500 text-[10px] font-bold uppercase mb-2">عدد الطلبات</p>
+                <h3 class="text-2xl font-black text-white">184</h3>
+                <p class="text-red-500 text-[9px] mt-2">-2% منذ الأمس</p>
+            </div>
+            <div class="glass-card p-6 rounded-3xl">
+                <p class="text-gray-500 text-[10px] font-bold uppercase mb-2">الزبائن الجدد</p>
+                <h3 class="text-2xl font-black text-white">56</h3>
+                <p class="text-green-500 text-[9px] mt-2">+5% منذ الأمس</p>
+            </div>
+            <div class="glass-card p-6 rounded-3xl">
+                <p class="text-gray-500 text-[10px] font-bold uppercase mb-2">متوسط الطلب</p>
+                <h3 class="text-2xl font-black text-white">230 <span class="text-[10px] text-gray-600">LE</span></h3>
+                <p class="text-gray-500 text-[9px] mt-2">مستقر</p>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <div class="lg:col-span-2 glass-card p-8 rounded-3xl">
+                <h4 class="text-sm font-black mb-8 text-white uppercase italic tracking-widest">أداء المبيعات الأسبوعي</h4>
+                <canvas id="salesChart" height="200"></canvas>
+            </div>
+            <div class="glass-card p-8 rounded-3xl">
+                <h4 class="text-sm font-black mb-8 text-white uppercase italic tracking-widest">تصنيف الطلبات</h4>
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Transactions Table -->
+        <div class="glass-card rounded-3xl overflow-hidden">
+            <div class="p-8 border-b border-white/5 flex justify-between items-center">
+                <h4 class="text-sm font-black text-white uppercase italic tracking-widest">آخر العمليات</h4>
+                <button class="text-[10px] text-red-600 font-bold uppercase border border-red-600/20 px-4 py-2 rounded-full">عرض الكل</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-right text-xs">
+                    <thead>
+                        <tr class="text-gray-600 uppercase text-[9px] tracking-widest">
+                            <th class="p-6">رقم الطلب</th>
+                            <th class="p-6">العميل</th>
+                            <th class="p-6">المنتجات</th>
+                            <th class="p-6">المبلغ</th>
+                            <th class="p-6">الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-400">
+                        <tr class="border-t border-white/5 hover:bg-white/[0.02]">
+                            <td class="p-6 font-bold text-white">#99210</td>
+                            <td class="p-6">أحمد محمد</td>
+                            <td class="p-6">قهوة تركي، سحلب</td>
+                            <td class="p-6 font-black text-white">85 LE</td>
+                            <td class="p-6"><span class="status-dot bg-green-500 mr-2"></span> مكتمل</td>
+                        </tr>
+                        <tr class="border-t border-white/5 hover:bg-white/[0.02]">
+                            <td class="p-6 font-bold text-white">#99211</td>
+                            <td class="p-6">سارة علي</td>
+                            <td class="p-6">كابتشينو، كيك</td>
+                            <td class="p-6 font-black text-white">120 LE</td>
+                            <td class="p-6"><span class="status-dot bg-yellow-500 mr-2"></span> قيد التحضير</td>
+                        </tr>
+                        <tr class="border-t border-white/5 hover:bg-white/[0.02]">
+                            <td class="p-6 font-bold text-white">#99212</td>
+                            <td class="p-6">ياسين خالد</td>
+                            <td class="p-6">شاي خرز، حمص</td>
+                            <td class="p-6 font-black text-white">65 LE</td>
+                            <td class="p-6"><span class="status-dot bg-green-500 mr-2"></span> مكتمل</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Sales Chart
+        const salesCtx = document.getElementById('salesChart').getContext('2d');
+        new Chart(salesCtx, {
+            type: 'line',
+            data: {
+                labels: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
+                datasets: [{
+                    label: 'المبيعات',
+                    data: [12000, 19000, 15000, 25000, 22000, 30000, 42000],
+                    borderColor: '#dc2626',
+                    backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#555' } },
+                    x: { grid: { display: false }, ticks: { color: '#555' } }
+                }
+            }
+        });
+
+        // Category Chart
+        const catCtx = document.getElementById('categoryChart').getContext('2d');
+        new Chart(catCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['قهوة', 'مشروبات ساخنة', 'حلويات'],
+                datasets: [{
+                    data: [45, 35, 20],
+                    backgroundColor: ['#dc2626', '#991b1b', '#450a0a'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '80%',
+                plugins: { legend: { position: 'bottom', labels: { color: '#555', padding: 20 } } }
+            }
+        });
+    </script>
+</body>
+</html>
+
